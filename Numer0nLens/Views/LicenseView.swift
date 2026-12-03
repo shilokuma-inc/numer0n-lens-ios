@@ -30,11 +30,13 @@ struct FontLicense: Identifiable, Hashable {
     }
 }
 
-/// 同梱したフォントのライセンスの一覧。
+/// このアプリの著作権表示と、同梱したフォントのライセンスの一覧。
 struct LicenseView: View {
     var body: some View {
         ScrollView {
             VStack(spacing: Spacing.large) {
+                // このアプリ自身の権利を先に書き、ほかの人の素材（フォント）のライセンスと分ける。
+                CopyrightCard()
                 Text("このアプリの数字と英字には、次のフォントを使っています。")
                     .font(.footnote)
                     .foregroundStyle(Palette.inkSecondary)
@@ -49,6 +51,25 @@ struct LicenseView: View {
         .paperBackground()
         .navigationTitle("ライセンス")
         .navigationBarTitleDisplayMode(.inline)
+    }
+}
+
+/// このアプリの著作権表示。権利をすべて留保していることと、無断で複製・再配布できないことを出す。
+struct CopyrightCard: View {
+    var body: some View {
+        Card("著作権") {
+            VStack(alignment: .leading, spacing: Spacing.extraSmall) {
+                Text(verbatim: AppCopyright.allRightsReserved)
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(Palette.ink)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .accessibilityIdentifier("licenseCopyrightText")
+                Text("このアプリの内容を、許可なく複製・再配布することはできません。")
+                    .font(.footnote)
+                    .foregroundStyle(Palette.inkSecondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+        }
     }
 }
 
