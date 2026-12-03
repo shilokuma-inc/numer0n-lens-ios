@@ -69,7 +69,7 @@ final class DesignScreenshotTests: XCTestCase {
         }
     }
 
-    /// フォントのライセンスの画面（先頭）。
+    /// ライセンスの画面（先頭。著作権表示とフォントのライセンス）。
     func testLicenseScreen() async throws {
         try await attachScreen(LicenseView(), name: "license", height: 852)
     }

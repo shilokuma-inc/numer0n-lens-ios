@@ -37,6 +37,8 @@ struct StartView: View {
                     if !ScreenshotDemo.isEnabled, let appVersion = AppVersion.current {
                         AppVersionText(appVersion: appVersion)
                     }
+                    // 著作権表示は、ライセンスを開かなくても見える場所にも出す。
+                    AppCopyrightText()
                 }
             }
             .padding(Spacing.large)
@@ -144,6 +146,16 @@ struct AppVersionText: View {
             .foregroundStyle(Palette.inkSecondary)
             .textSelection(.enabled)
             .accessibilityIdentifier("appVersionText")
+    }
+}
+
+/// スタート画面の下に出す、このアプリの著作権表示。
+struct AppCopyrightText: View {
+    var body: some View {
+        Text(verbatim: AppCopyright.notice)
+            .font(.caption)
+            .foregroundStyle(Palette.inkSecondary)
+            .accessibilityIdentifier("appCopyrightText")
     }
 }
 
