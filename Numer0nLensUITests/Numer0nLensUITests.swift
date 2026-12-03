@@ -53,6 +53,23 @@ class Numer0nLensUITests: XCTestCase {
         XCTAssertFalse(app.staticTexts["appVersionText"].exists)
     }
 
+    /// スタート画面の下と、ライセンスの画面の先頭に、アプリの著作権表示が出ること。
+    func testCopyrightIsShownOnStartAndLicenseScreens() {
+        let app = XCUIApplication()
+        app.launchArguments = ["-skipTutorial"]
+        app.launch()
+
+        let startCopyright = app.staticTexts["appCopyrightText"]
+        XCTAssertTrue(startCopyright.waitForExistence(timeout: 5))
+        XCTAssertEqual(startCopyright.label, "© 2026 Takumi Muraishi")
+
+        app.buttons["フォントのライセンス"].tap()
+
+        let licenseCopyright = app.staticTexts["licenseCopyrightText"]
+        XCTAssertTrue(licenseCopyright.waitForExistence(timeout: 5))
+        XCTAssertEqual(licenseCopyright.label, "© 2026 Takumi Muraishi. All rights reserved.")
+    }
+
     func testLaunchPerformance() throws {
         if #available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 7.0, *) {
             // This measures how long it takes to launch your application.
