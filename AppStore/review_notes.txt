@@ -1,7 +1,7 @@
 Numer0n Lens - Notes for App Review
 
-1. SCREEN RECORDING
-A screen recording from a physical iPhone running the latest iOS is attached to the App Review Information and to our reply. It starts by launching the app and shows the typical flow: tutorial, starting a game, entering calls and answers, candidates, best moves, the opponent's deduction, the full list, and undoing an entry.
+1. USER FLOW
+The typical flow is: tutorial, starting a game, entering calls and answers, candidates, best moves, the opponent's deduction, the full list, and undoing an entry (see section 3). No screen recording is attached; one captured on a physical iPhone can be provided through our App Review reply when requested.
 The app has no account registration, login, user-generated content, paid content, or In-App Purchases.
 
 2. PURPOSE AND TARGET AUDIENCE
